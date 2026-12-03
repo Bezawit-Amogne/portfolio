@@ -17,13 +17,15 @@
 <!-- ================= HEADER ================= -->
 <div id="header">
     <div class="container">
-        <nav>
+        <nav aria-label="Main navigation">
+            <a class="site-name" href="#header">&lt;Bezawit Amogne&gt;</a>
             <ul>
                 <li><a href="#header">Home</a></li>
                 <li><a href="#about">About</a></li>
-                <li><a href="#technical-skills">Skills</a></li>
+                <li><a href="#skills" onclick="document.querySelector('.tab-links').click()">Skills</a></li>
                 <li><a href="#services">Services</a></li>
                 <li><a href="#portfolio">Projects</a></li>
+                <li><a href="#achievements">Awards</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
@@ -43,35 +45,34 @@
 <!-- ================= ABOUT ================= -->
 <div id="about">
     <div class="container">
-        <div class="row">
+        <h2 class="sub-title section-title">About <span>Me</span></h2>
+        <div class="about-layout">
 
-            <div class="about-col-1">
+            <div class="about-col-1 about-intro">
                 <img src="image/bez.png" alt="Bezawit Amogne">
-            </div>
-
-            <div class="about-col-2">
-                <h1 class="sub-title">About Me</h1>
-
+                <h3>Who I am</h3>
                 <p>
                I am a fourth-year Software Engineering student at Bahir Dar University with a strong interest in web development. I specialize in frontend development and am expanding my expertise in modern web technologies. My goal is to build scalable, user-friendly applications that solve real-world problems.
 
                 </p>
+            </div>
 
+            <div class="about-details">
                 <div class="tab-titles">
-                    <p class="tab-links active-link" onclick="opentab('skills')">Skills</p>
-                    <p class="tab-links" onclick="opentab('experience')">Experience</p>
-                    <p class="tab-links" onclick="opentab('education')">Education</p>
+                    <button type="button" class="tab-links active-link" aria-controls="skills" aria-pressed="true" onclick="opentab(this, 'skills')">Skills</button>
+                    <button type="button" class="tab-links" aria-controls="experience" aria-pressed="false" onclick="opentab(this, 'experience')">Experience</button>
+                    <button type="button" class="tab-links" aria-controls="education" aria-pressed="false" onclick="opentab(this, 'education')">Education</button>
                 </div>
 
                 <!-- Skills -->
 <div class="tab-contents active-tab" id="skills">
     <ul>
-        <li><span>Frontend Development</span> - HTML5, CSS3, JavaScript, React</li>
-        <li><span>Backend Development</span> - Node.js, Express.js, REST APIs</li>
-        <li><span>Database Management</span> - MySQL, SQL</li>
-        <li><span>Programming Languages</span> - Java, C++</li>
-        <li><span>Tools & Technologies</span> - Git, GitHub, Responsive Web Design</li>
-        <li><span>UI Design</span> - User-Friendly and Responsive Interfaces</li>
+        <li><span>Frontend Development</span> HTML5, CSS3, JavaScript, React</li>
+        <li><span>Backend Development</span> Node.js, Express.js, REST APIs</li>
+        <li><span>Database Management</span> MySQL, SQL</li>
+        <li><span>Programming Languages</span> Java, C++</li>
+        <li><span>Tools &amp; Technologies</span> Git, GitHub, Responsive Web Design</li>
+        <li><span>UI Design</span> User-Friendly and Responsive Interfaces</li>
     </ul>
 </div>
 <div class="tab-contents" id="experience">
@@ -241,17 +242,45 @@
 </div>
 
 <!-- ================= CONTACT ================= -->
+<section id="achievements" aria-labelledby="achievements-title">
+    <div class="container">
+        <h2 class="sub-title" id="achievements-title">Achievements &amp; Hackathons</h2>
+        <div class="achievement-grid">
+            <article class="achievement-card achievement-card--featured">
+                <p class="achievement-badge">
+                    Second Place Winner
+                </p>
+                <h3>OpenAI DevDay Community Hackathon 2026</h3>
+                <p>I worked with my team to turn an innovative idea into working software, solving technical problems together as we built and refined our project.</p>
+            </article>
+            <article class="achievement-card">
+                <p class="achievement-role">Participant</p>
+                <h3>WISE Coders Women's Hackathon 2025</h3>
+                <p>I took part in this 24-hour hackathon organized by Women in STEAM Ethiopia, collaborating with teammates to develop a creative solution under a tight deadline.</p>
+            </article>
+            <article class="achievement-card">
+                <p class="achievement-role">Participant</p>
+                <h3>AI Health Hackathon</h3>
+                <p>I helped develop ForCare, an AI-powered inclusive healthcare platform designed to improve access to healthcare services.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
 <div id="contact">
     <div class="container">
 
-        <h1 class="sub-title">Contact Me</h1>
+        <h2 class="sub-title section-title">Get in <span>Touch</span></h2>
+        <div class="contact-layout">
 <div class="contact-info">
+    <h3>Let’s talk</h3>
+    <p>Have a question or a project in mind? You can reach me here.</p>
 
     <!-- Email -->
     <p>
         <i class="fa-solid fa-envelope"></i>
         <a href="mailto:bezawitamogne463@gmail.com">
-            bezaamogne463@gmail.com
+            bezawitamogne463@gmail.com
         </a>
     </p>
 
@@ -266,12 +295,23 @@
     <!-- LinkedIn -->
     <p>
         <i class="fa-brands fa-linkedin"></i>
-        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+        <a href="https://www.linkedin.com/in/bezawit-amogne-4a48713b4" target="_blank" rel="noopener noreferrer">
             www.linkedin.com/in/bezawit-amogne-4a48713b4
         </a>
     </p>
 
 </div>
+        <form class="contact-form" id="contact-form">
+            <div class="contact-form-row">
+                <label>Full name <input name="name" autocomplete="name" required></label>
+                <label>Email address <input name="email" type="email" autocomplete="email" required></label>
+            </div>
+            <label>Subject <input name="subject" required></label>
+            <label>Message <textarea name="message" rows="5" required></textarea></label>
+            <button class="btn" type="submit">Open email draft</button>
+            <p class="form-note">Review and send your message in your email app.</p>
+        </form>
+        </div>
  </div>
 </div>
 
@@ -282,22 +322,49 @@
 
 <!-- ================= JAVASCRIPT ================= -->
 <script>
+const sectionLinks = document.querySelectorAll('nav ul a[href^="#"]');
+
+function updateCurrentSection() {
+    for (const link of sectionLinks) {
+        if (link.hash === window.location.hash) {
+            link.setAttribute("aria-current", "location");
+        } else {
+            link.removeAttribute("aria-current");
+        }
+    }
+}
+
+window.addEventListener("hashchange", updateCurrentSection);
+updateCurrentSection();
+
 var tablinks = document.getElementsByClassName("tab-links");
 var tabcontents = document.getElementsByClassName("tab-contents");
 
-function opentab(tabname) {
+function opentab(tablink, tabname) {
 
     for (let tablink of tablinks) {
         tablink.classList.remove("active-link");
+        tablink.setAttribute("aria-pressed", "false");
     }
 
     for (let tabcontent of tabcontents) {
         tabcontent.classList.remove("active-tab");
     }
 
-    event.currentTarget.classList.add("active-link");
+    tablink.classList.add("active-link");
+    tablink.setAttribute("aria-pressed", "true");
     document.getElementById(tabname).classList.add("active-tab");
 }
+
+document.getElementById("contact-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const fields = new FormData(event.currentTarget);
+    const subject = encodeURIComponent(fields.get("subject"));
+    const body = encodeURIComponent(
+        fields.get("message") + "\n\nFrom: " + fields.get("name") + " (" + fields.get("email") + ")"
+    );
+    window.location.href = "mailto:bezawitamogne463@gmail.com?subject=" + subject + "&body=" + body;
+});
 </script>
 
 </body>
